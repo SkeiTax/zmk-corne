@@ -122,10 +122,10 @@
         BLT {
             display-name = "BLT";
             bindings = <
-&hold_bt BT_CLR_ALL  &none         &ext_power EP_OFF  &none         &none         &studio_unlock    &dm DM_REC      &dm DM_M0       &dm DM_M1       &dm DM_M2       &dm DM_M3        &dm DM_LOCK
-&hold_bt BT_CLR      &bt BT_SEL 0  &bt BT_SEL 1       &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &dm DM_RAW_REC  &dm DM_M4       &dm DM_M5       &dm DM_M6       &dm DM_M7        &dm DM_UNLOCK
-&none                &none         &none              &none         &none         &bt_print         &dm DM_CANCEL   &dm DM_PLAY(1)  &dm DM_PLAY(2)  &dm DM_PLAY(5)  &dm DM_PLAY(10)  &hold_dm DM_CLEAR 0
-                                                      &trans        &trans        &trans            &trans          &trans          &trans
+&hold_bt BT_CLR_ALL  &none         &ext_power EP_OFF  &ext_power EP_ON  &none         &studio_unlock    &dm DM_REC      &dm DM_M0       &dm DM_M1       &dm DM_M2       &dm DM_M3        &dm DM_LOCK
+&hold_bt BT_CLR      &bt BT_SEL 0  &bt BT_SEL 1       &bt BT_SEL 2      &bt BT_SEL 3  &bt BT_SEL 4      &dm DM_RAW_REC  &dm DM_M4       &dm DM_M5       &dm DM_M6       &dm DM_M7        &dm DM_UNLOCK
+&none                &none         &none              &none             &none         &bt_print         &dm DM_CANCEL   &dm DM_PLAY(1)  &dm DM_PLAY(2)  &dm DM_PLAY(5)  &dm DM_PLAY(10)  &hold_dm DM_CLEAR 0
+                                                      &trans            &trans        &trans            &trans          &trans          &trans
             >;
         };
     };
