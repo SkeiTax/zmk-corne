@@ -1,0 +1,17 @@
+description: Record and replay keyboard and consumer key events
+compatible: "zmk,behavior-dynamic-macro"
+include: one_param.yaml
+
+properties:
+  interval-ms:
+    type: int
+    default: 5
+    description: Time between events during fixed-speed playback, in milliseconds.
+  repeat-delay-ms:
+    type: int
+    default: 5
+    description: Time between successive runs of a macro, in milliseconds.
+  tapping-term-ms:
+    type: int
+    default: 200
+    description: Maximum time between two presses of the same slot key, in milliseconds.

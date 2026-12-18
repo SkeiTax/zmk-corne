@@ -8,11 +8,21 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/ext_power.h>
+#include <dt-bindings/zmk/dynamic_macro.h>
 
 / {
     combos { compatible = "zmk,combos"; };
 
     behaviors {
+        dm: dynamic_macro {
+            compatible = "zmk,behavior-dynamic-macro";
+            #binding-cells = <1>;
+            display-name = "Dynamic Macro";
+            interval-ms = <5>;
+            repeat-delay-ms = <5>;
+            tapping-term-ms = <200>;
+        };
+
         ss_hs_modmorph: ss_hs_modmorph {
             compatible = "zmk,behavior-mod-morph";
             label = "SS_HS_MODMORPH";
@@ -100,10 +110,10 @@
 
         BLT {
             bindings = <
-&none       &none         &none         &none         &none         &none           &none   &none   &none   &none  &studio_unlock &ext_power EP_OFF
-&bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &none   &none   &none   &none  &none          &bt BT_CLR_ALL
-&none       &none         &none         &none         &none         &none           &none   &none   &none   &none  &none          &none
-                                        &trans        &trans        &trans          &trans  &trans  &trans
+&none       &dm DM_M0     &dm DM_M1       &dm DM_M2       &dm DM_M3       &dm DM_M4         &dm DM_M5        &dm DM_M6      &dm DM_M7  &none        &studio_unlock  &ext_power EP_OFF
+&bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4      &none            &none          &none      &dm DM_LOCK  &dm DM_UNLOCK   &bt BT_CLR_ALL
+&none       &dm DM_REC    &dm DM_RAW_REC  &dm DM_PLAY(1)  &dm DM_PLAY(2)  &dm DM_PLAY(5)    &dm DM_PLAY(10)  &dm DM_CANCEL  &none      &none        &dm DM_CLEAR    &none
+                                          &trans          &trans          &trans            &trans           &trans         &trans
             >;
         };
     };
