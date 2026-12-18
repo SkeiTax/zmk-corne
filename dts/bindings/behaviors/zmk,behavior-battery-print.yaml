@@ -1,0 +1,15 @@
+description: Print the two Corne battery levels and configure USB and Bluetooth reporting
+compatible: "zmk,behavior-battery-print"
+include: zero_param.yaml
+
+properties:
+  hid-mode:
+    type: string
+    default: "BOTH"
+    enum: ["LEFT_ONLY", "RIGHT_ONLY", "BOTH", "MINIMUM"]
+    description: Battery levels exposed to the USB host, independent of printed output
+  ble-mode:
+    type: string
+    default: "MINIMUM"
+    enum: ["MINIMUM", "LEFT_ONLY"]
+    description: Level published by the primary Bluetooth Battery Service

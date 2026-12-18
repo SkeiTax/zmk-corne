@@ -1,4 +1,8 @@
 if(CONFIG_SHIELD_CORNE_LEFT)
+  if(CONFIG_DT_HAS_ZMK_BEHAVIOR_BATTERY_PRINT_ENABLED)
+    add_subdirectory(src/battery)
+  endif()
+
   # Interrupt playback before a physical keystroke reaches ZMK's HID listener.
   target_sources(app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/interrupt.c)
 

@@ -11,9 +11,15 @@
 #include <dt-bindings/zmk/dynamic_macro.h>
 
 / {
-    combos { compatible = "zmk,combos"; };
-
     behaviors {
+        bt_print: battery_print {
+            compatible = "zmk,behavior-battery-print";
+            #binding-cells = <0>;
+            display-name = "BT_Print";
+            hid-mode = "BOTH";
+            ble-mode = "MINIMUM";
+        };
+
         dm: dynamic_macro {
             compatible = "zmk,behavior-dynamic-macro";
             #binding-cells = <1>;
@@ -21,6 +27,25 @@
             interval-ms = <5>;
             repeat-delay-ms = <5>;
             tapping-term-ms = <200>;
+        };
+
+        // A short tap must never erase a pairing or macro.
+        hold_bt: hold_bt {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            display-name = "Hold Bluetooth";
+            flavor = "tap-preferred";
+            tapping-term-ms = <1000>;
+            bindings = <&bt>, <&none>;
+        };
+
+        hold_dm: hold_dm {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            display-name = "Hold Dynamic Macro";
+            flavor = "tap-preferred";
+            tapping-term-ms = <1000>;
+            bindings = <&dm>, <&none>;
         };
 
         ss_hs_modmorph: ss_hs_modmorph {
@@ -55,12 +80,7 @@
         compatible = "zmk,keymap";
 
         default_layer {
-            // -----------------------------------------------------------------------------------------
-            // |  TAB |  Q  |  W  |  E  |  R  |  T  |   |  Y  |  U   |  I  |  O  |  P  | BKSP |
-            // | CTRL |  A  |  S  |  D  |  F  |  G  |   |  H  |  J   |  K  |  L  |  ;  |  '   |
-            // | SHFT |  Z  |  X  |  C  |  V  |  B  |   |  N  |  M   |  ,  |  .  |  /  | ESC  |
-            //                    | GUI | LWR | SPC |   | ENT | RSE  | ALT |
-
+            display-name = "Base";
             bindings = <
 &kp ESCAPE     &kp Q            &kp W            &kp E              &kp R         &kp T        &kp Y      &kp U         &kp I          &kp O        &kp P                &kp LEFT_BRACKET
 &mt LCTRL TAB  &hrm LEFT_GUI A  &hrm LEFT_ALT S  &hrm LEFT_SHIFT D  &hrm LCTRL F  &kp G        &kp H      &hrm RCTRL J  &hrm RSHFT K   &hrm RALT L  &hrm RGUI SEMICOLON  &kp SQT
@@ -70,6 +90,7 @@
         };
 
         game_layer {
+            display-name = "Game";
             bindings = <
 &mt TAB ESCAPE  &kp Q  &kp W  &kp E     &kp R  &kp T        &kp Y      &kp U  &kp I          &kp O    &kp P     &kp LEFT_BRACKET
 &kp LCTRL       &kp A  &kp S  &kp D     &kp F  &kp G        &kp H      &kp J  &kp K          &kp L    &kp SEMI  &kp SQT
@@ -79,12 +100,7 @@
         };
 
         additional_symbols {
-            // -----------------------------------------------------------------------------------------
-            // |  TAB |  1  |  2  |  3  |  4  |  5  |   |  6  |  7  |  8  |  9  |  0  | BKSP |
-            // | BTCLR| BT1 | BT2 | BT3 | BT4 | BT5 |   | LFT | DWN |  UP | RGT |     |      |
-            // | SHFT |     |     |     |     |     |   |     |     |     |     |     |      |
-            //                    | GUI |     | SPC |   | ENT |     | ALT |
-
+            display-name = "Symbols";
             bindings = <
 &kp GRAVE   &kp N1             &kp N2       &kp N3        &kp N4        &kp N5          &kp LESS_THAN         &kp GT                 &kp AMPS    &kp PIPE   &kp STAR       &kp BACKSLASH
 &caps_word  &mt LGUI NUMBER_6  &mt LALT N7  &mt LSHFT N8  &mt LCTRL N9  &kp NUMBER_0    &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp PLUS    &kp MINUS  &kp SEMICOLON  &kp SINGLE_QUOTE
@@ -94,12 +110,7 @@
         };
 
         media_layer {
-            // -----------------------------------------------------------------------------------------
-            // |  TAB |  !  |  @  |  #  |  $  |  %  |   |  ^  |  &  |  *  |  (  |  )  | BKSP |
-            // | CTRL |     |     |     |     |     |   |  -  |  =  |  [  |  ]  |  \  |  `   |
-            // | SHFT |     |     |     |     |     |   |  _  |  +  |  {  |  }  | "|" |  ~   |
-            //                    | GUI |     | SPC |   | ENT |     | ALT |
-
+            display-name = "Media";
             bindings = <
 &tog 1      &kp F1       &kp F2       &kp F3        &kp F4        &kp LA(LC(T))    &kp LC(LEFT)  &kp LC(DOWN)  &kp LC(UP)  &kp LC(RIGHT)  &kp C_STOP        &kp C_VOLUME_UP
 &caps_word  &mt LGUI F5  &mt LALT F6  &mt LSHFT F7  &mt LCTRL F8  &kp LS(LG(S))    &kp LEFT      &kp DOWN      &kp UP      &kp RIGHT      &kp C_PLAY_PAUSE  &kp K_MUTE
@@ -109,11 +120,12 @@
         };
 
         BLT {
+            display-name = "BLT";
             bindings = <
-&none       &dm DM_M0     &dm DM_M1       &dm DM_M2       &dm DM_M3       &dm DM_M4         &dm DM_M5        &dm DM_M6      &dm DM_M7  &none        &studio_unlock  &ext_power EP_OFF
-&bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4      &none            &none          &none      &dm DM_LOCK  &dm DM_UNLOCK   &bt BT_CLR_ALL
-&none       &dm DM_REC    &dm DM_RAW_REC  &dm DM_PLAY(1)  &dm DM_PLAY(2)  &dm DM_PLAY(5)    &dm DM_PLAY(10)  &dm DM_CANCEL  &none      &none        &dm DM_CLEAR    &none
-                                          &trans          &trans          &trans            &trans           &trans         &trans
+&hold_bt BT_CLR_ALL  &none         &ext_power EP_OFF  &none         &none         &studio_unlock    &dm DM_REC      &dm DM_M0       &dm DM_M1       &dm DM_M2       &dm DM_M3        &dm DM_LOCK
+&hold_bt BT_CLR      &bt BT_SEL 0  &bt BT_SEL 1       &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &dm DM_RAW_REC  &dm DM_M4       &dm DM_M5       &dm DM_M6       &dm DM_M7        &dm DM_UNLOCK
+&none                &none         &none              &none         &none         &bt_print         &dm DM_CANCEL   &dm DM_PLAY(1)  &dm DM_PLAY(2)  &dm DM_PLAY(5)  &dm DM_PLAY(10)  &hold_dm DM_CLEAR 0
+                                                      &trans        &trans        &trans            &trans          &trans          &trans
             >;
         };
     };
